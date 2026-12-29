@@ -1,41 +1,41 @@
 import os
 import pandas as pd
 
-# ✅ Correct file paths
+# Correct file paths
 base_folder = r"D:\PROJECT\cad dataset\raw data"
 output_folder = r"D:\PROJECT\cad dataset\gen data"
 
-# ✅ Ensure the output folder exists
+# Ensure the output folder exists
 os.makedirs(output_folder, exist_ok=True)
 
-# ✅ Normalize column matching
+# Normalize column matching
 timestamp_keywords = ["timestamp", "time", "msec", "msecs"]
 accel_keywords = ["accel", "acceleration"]
 gyro_keywords = ["gyro", "gyroscope"]
 
-# ✅ Function to rename columns
+# Function to rename columns
 def rename_columns(df, timestamp_col, accel_cols, gyro_cols):
     column_rename_dict = {}
 
-    # ✅ Rename timestamp column
+    # Rename timestamp column
     if timestamp_col:
         column_rename_dict[timestamp_col] = "timestamp"
 
-    # ✅ Rename accelerometer columns
+    # Rename accelerometer columns
     for i, col in enumerate(accel_cols):
         column_rename_dict[col] = f"acc_{['x', 'y', 'z'][i]}" if i < 3 else f"acc_{i+1}"
 
-    # ✅ Rename gyroscope columns
+    # Rename gyroscope columns
     for i, col in enumerate(gyro_cols):
         column_rename_dict[col] = f"gyr_{['x', 'y', 'z'][i]}" if i < 3 else f"gyr_{i+1}"
 
-    # ✅ Apply renaming
+    # Apply renaming
     df.rename(columns=column_rename_dict, inplace=True)
 
     print("Renamed Columns:", column_rename_dict)
     return df
 
-# ✅ Function to detect relevant columns
+# Function to detect relevant columns
 def find_columns(column_names):
     column_names = [col.lower().strip() for col in column_names]  # Normalize names
 
@@ -49,7 +49,7 @@ def find_columns(column_names):
 
     return timestamp_col, accel_cols, gyro_cols
 
-# ✅ Recursively find and process CSV files
+# Recursively find and process CSV files
 for root, dirs, files in os.walk(base_folder):
     for file in files:
         if file.endswith(".csv"):  # Process only CSV files
