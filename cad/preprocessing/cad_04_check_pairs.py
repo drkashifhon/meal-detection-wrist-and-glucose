@@ -30,7 +30,7 @@ def read_participant_data_with_filenames(base_folder):
                 event_files[file] = os.path.join(root, file)
 
     acc_ids = set()
-    print("\n🔍 Checking Accelerometer Files for Missing or Invalid Timestamps...\n")
+    print("\nChecking Accelerometer Files for Missing or Invalid Timestamps...\n")
 
     for acc_file, acc_path in acc_files.items():
         person_id = extract_participant_id(acc_file)
@@ -44,13 +44,13 @@ def read_participant_data_with_filenames(base_folder):
                     continue
 
                 if df.empty or df["timestamp"].isnull().all():
-                    print(f"❌ {acc_file}: timestamp column is entirely empty or file has no data.")
+                    print(f"{acc_file}: timestamp column is entirely empty or file has no data.")
                     continue
 
                 df["timestamp"] = pd.to_datetime(df["timestamp"], errors='coerce')
 
                 if df["timestamp"].isna().all():
-                    print(f"❌ {acc_file}: all timestamps failed parsing.")
+                    print(f"{acc_file}: all timestamps failed parsing.")
                     continue
 
                 if df["timestamp"].isna().sum() > 0:
@@ -66,10 +66,10 @@ def read_participant_data_with_filenames(base_folder):
                 acc_ids.add(person_id)
 
             except Exception as e:
-                print(f"❌ Failed to read ACC file for {person_id}: {e}")
+                print(f"Failed to read ACC file for {person_id}: {e}")
 
     event_ids = set()
-    print("\n🔍 Checking Event Files for Missing or Invalid Data...\n")
+    print("\nChecking Event Files for Missing or Invalid Data...\n")
 
     for event_file, event_path in event_files.items():
         person_id = extract_participant_id(event_file)
@@ -78,7 +78,7 @@ def read_participant_data_with_filenames(base_folder):
                 df = pd.read_csv(event_path, low_memory=False)
 
                 if df.empty:
-                    print(f"❌ {event_file}: event file is empty.")
+                    print(f"{event_file}: event file is empty.")
                     continue
 
                 required_cols = {"Date", "Start_Time", "End_Time"}
@@ -101,31 +101,31 @@ def read_participant_data_with_filenames(base_folder):
                 event_ids.add(person_id)
 
             except Exception as e:
-                print(f"❌ Failed to read event file for {person_id}: {e}")
+                print(f"Failed to read event file for {person_id}: {e}")
 
     matching_participants = acc_ids & event_ids
     unmatched_acc = acc_ids - event_ids
     unmatched_event = event_ids - acc_ids
 
-    print("\n✅ Matched Participants:")
+    print("\nMatched Participants:")
     for pid in sorted(matching_participants):
         print(f" - {pid}")
 
-    print("\n❌ ACC Files Without Matching Event Files:")
+    print("\nACC Files Without Matching Event Files:")
     for pid in sorted(unmatched_acc):
         print(f" - {pid}")
 
-    print("\n❌ Event Files Without Matching ACC Files:")
+    print("\nEvent Files Without Matching ACC Files:")
     for pid in sorted(unmatched_event):
         print(f" - {pid}")
 
-    print(f"\n📊 Summary:")
+    print(f"\nSummary:")
     print(f" - Total ACC Participants: {len(acc_ids)}")
     print(f" - Total Event Participants: {len(event_ids)}")
     print(f" - Matched Participants: {len(matching_participants)}")
 
     return acc_data, event_data, matching_participants
 
-# 👉 Set your base folder path
+# Set your base folder path
 base_folder = r"/path/to/project/cgm_project/raw_data/processed_cad_data"
 acc_data, event_data, matching_participants = read_participant_data_with_filenames(base_folder)
