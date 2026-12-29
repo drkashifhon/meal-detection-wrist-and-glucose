@@ -12,7 +12,7 @@ gt_df = pd.read_csv("final_cleaned_gt_meal_windows.csv")
 pred_df["Participant"] = pred_df["Participant"].astype(str).str.zfill(3)
 gt_df["Participant"] = gt_df["Participant"].astype(str).str.zfill(3)
 
-# ✅ Now filter participants
+# Now filter participants
 selected_participants = ['IDA', 'IDB', 'IDC', 'IDD', 'IDE', 'IDF', 'IDH', 'IDI', 'IDJ', 'IDK', 'IDL', 'IDN']
 pred_df = pred_df[pred_df["Participant"].isin(selected_participants)]
 gt_df = gt_df[gt_df["Participant"].isin(selected_participants)]
@@ -38,9 +38,9 @@ gt_df.set_index(["Participant", "Date"], inplace=True)
 gt_df.sort_index(inplace=True)
 
 # --- Debug output ---
-print("✅ Matched participant-date pairs:", len(matching_keys))
-print("✅ Prediction range:", pred_df['Start Time'].min(), "→", pred_df['Start Time'].max())
-print("✅ GT event range:", gt_df['GT_Start'].min(), "→", gt_df['GT_End'].max())
+print("Matched participant-date pairs:", len(matching_keys))
+print("Prediction range:", pred_df['Start Time'].min(), "→", pred_df['Start Time'].max())
+print("GT event range:", gt_df['GT_Start'].min(), "→", gt_df['GT_End'].max())
 
 
 
@@ -128,7 +128,7 @@ results = []
 
 for TS in TS_vals:
     for TE in TE_vals:
-        print(f"\n🔎 Testing TS={TS}, TE={TE}")
+        print(f"\nTesting TS={TS}, TE={TE}")
         raw_eps = detect_episodes(pred_df, TS, TE)
         print(f"→ Detected {len(raw_eps)} raw episodes")
         final_eps = merge_and_filter(raw_eps)
@@ -139,7 +139,7 @@ for TS in TS_vals:
 # Save + visualize
 results_df = pd.DataFrame(results)
 results_df.to_csv("predthreshold_sweep_results.csv", index=False)
-print("\n✅ Sweep finished. Results saved to predthreshold_sweep_results.csv")
+print("\nSweep finished. Results saved to predthreshold_sweep_results.csv")
 
 # === Plot Heatmaps ===
 results_df[["Start_Mean", "Start_Std"]] = results_df["Start Error (min)"].str.extract(r'([-+]?\d*\.?\d+) ± (\d*\.?\d+)').astype(float)
