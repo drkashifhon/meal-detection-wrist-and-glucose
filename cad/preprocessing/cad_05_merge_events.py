@@ -28,9 +28,9 @@ def merge_event_files_to_csv(events_folder, output_file="combined_events.csv"):
     if all_events:
         events_df = pd.concat(all_events, ignore_index=True)
         events_df.to_csv(output_file, index=False)
-        print(f"✅ Merged {len(all_events)} event files into {output_file}")
+        print(f"Merged {len(all_events)} event files into {output_file}")
     else:
-        print("❌ No event files found or merged.")
+        print("No event files found or merged.")
 
 # Example usage
 merge_event_files_to_csv(r"/path/to/project/cgm_project/raw_data/processed_cad_data/events")
