@@ -159,7 +159,7 @@ def run_cgm_pipeline(base_folder, participant_ids):
     df_probs.sort_values(by=['Participant', 'Date', 'Start Time'], inplace=True)
     output_path = os.path.join(base_folder, 'CGM_local_probabilities.csv')
     df_probs.to_csv(output_path, index=False)
-    print(f"\n✅ Local probabilities saved to: {output_path}")
+    print(f"\nLocal probabilities saved to: {output_path}")
 
 # === MAIN ===
 if __name__ == "__main__":
