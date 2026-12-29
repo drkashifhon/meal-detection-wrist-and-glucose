@@ -9,14 +9,14 @@ import os
 import pandas as pd
 from datetime import datetime
 
-# ✅ Define Input & Output Folders
+# Define Input & Output Folders
 input_folder = "D:\PROJECT\cad dataset\gen data\events" # Change this to your actual folder path
 output_folder = "D:\PROJECT\cad dataset\gen data\proevents"  # Change this to where CSV files should be saved
 
-# ✅ Ensure output folder exists
+# Ensure output folder exists
 os.makedirs(output_folder, exist_ok=True)
 
-# ✅ Function to Parse Meal Data from Text Files
+# Function to Parse Meal Data from Text Files
 def parse_meal_file(file_path):
     with open(file_path, "r", encoding="utf-8") as file:
         lines = file.readlines()
@@ -54,7 +54,7 @@ def parse_meal_file(file_path):
     df = pd.DataFrame(meals, columns=["Date", "Meal #", "Start_Time", "End_Time", "Duration", "Food_Items"])
     return df
 
-# ✅ Recursively Process All .txt Files in Folder
+# Recursively Process All .txt Files in Folder
 for root, _, files in os.walk(input_folder):
     for file in files:
         if file.endswith(".txt"):
@@ -65,17 +65,17 @@ for root, _, files in os.walk(input_folder):
             df_meals = parse_meal_file(txt_file_path)
 
             if not df_meals.empty:
-                # ✅ Maintain Folder Structure in Output
+                # Maintain Folder Structure in Output
                 relative_path = os.path.relpath(root, input_folder)  # Get relative subfolder path
                 save_dir = os.path.join(output_folder, relative_path)
                 os.makedirs(save_dir, exist_ok=True)  # Ensure subfolder exists
 
-                # ✅ Save CSV file with same name as .txt file
+                # Save CSV file with same name as .txt file
                 csv_file_path = os.path.join(save_dir, file.replace(".txt", ".csv"))
                 df_meals.to_csv(csv_file_path, index=False)
 
-                print(f"✅ Saved CSV: {csv_file_path}")
+                print(f"Saved CSV: {csv_file_path}")
             else:
                 print(f"⚠ No meal data found in {txt_file_path}")
 
-print("🎯 Conversion Completed!")
+print("Conversion Completed!")
