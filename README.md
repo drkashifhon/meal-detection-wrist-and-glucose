@@ -49,3 +49,12 @@ The two experiments used different targets. Their episode scores share the count
 The [file guide](GUIDE.md) shows how to verify the table, redraw the heatmap and trace each script to its inputs and outputs. I organized the original scripts by dataset, replaced private identifiers and paths with placeholders, and updated the Slurm launchers to use the new filenames. The model and evaluation logic, four aggregate tables and four figures are unchanged.
 
 Full training requires separate participant data and local configuration. **Use copies of input data. The glucose preprocessing script overwrites both glucose and food-log files.**
+
+
+## License
+
+The source code in this repository is licensed under the
+[MIT License](LICENSE).
+
+The original research papers and third-party datasets remain
+subject to their respective copyrights, licenses and terms of use.
