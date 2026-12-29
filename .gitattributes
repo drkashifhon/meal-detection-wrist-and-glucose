@@ -1,0 +1,6 @@
+# Preserve the original line endings, including Windows files.
+*.py -text
+*.slurm -text
+*.csv -text
+*.png binary
+*.md text eol=lf
